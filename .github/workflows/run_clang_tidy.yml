@@ -38,6 +38,9 @@ jobs:
       shell: cmd
       run: |
         call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
+        if not exist "C:\Program Files\LLVM\bin\clang-tidy.exe" (echo LLVM is missing in C:\Program Files\LLVM & exit /b 1)
+        set "PATH=C:\Program Files\LLVM\bin;%PATH%"
+        clang-tidy --version
         cmake --preset x64-clang-tidy-windows
         cmake --build --preset build-x64-clang-tidy-windows --target Vic3ToHoi4 Vic3ToHoi4Tests -- -j%NUMBER_OF_PROCESSORS%
 
